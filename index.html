@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Our Forever — A Love Film</title>
+
+<style>
+body{
+margin:0;
+font-family:Georgia,serif;
+background:black;
+color:white;
+overflow-x:hidden;
+}
+
+/* STARS */
+canvas{
+position:fixed;
+top:0;
+left:0;
+z-index:-4;
+}
+
+/* SOFT CINEMA LIGHT */
+body::after{
+content:"";
+position:fixed;
+top:0;left:0;width:100%;height:100%;
+background:radial-gradient(circle at center,rgba(255,160,180,.08),transparent);
+z-index:-3;
+}
+
+/* ROSES */
+.rose{
+position:fixed;
+top:-20px;
+font-size:20px;
+animation:fall linear forwards;
+z-index:-2;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);opacity:0;}
+}
+
+/* HEART GLOW */
+@keyframes beat{
+0%{box-shadow:0 0 20px rgba(255,120,140,.2);}
+50%{box-shadow:0 0 60px rgba(255,120,140,.6);}
+100%{box-shadow:0 0 20px rgba(255,120,140,.2);}
+}
+
+/* INTRO */
+.intro{
+position:fixed;
+width:100%;
+height:100%;
+background:black;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-size:30px;
+letter-spacing:2px;
+z-index:10;
+cursor:pointer;
+padding:30px;
+animation:fadeIn 2s;
+}
+
+/* BOOK */
+.book{
+max-width:900px;
+margin:auto;
+padding:20px;
+}
+
+/* SECTION */
+.section{
+margin:80px 0;
+padding:35px;
+background:rgba(255,255,255,0.05);
+border-radius:22px;
+backdrop-filter:blur(16px);
+animation:fadeUp 1.5s ease, beat 5s infinite;
+}
+
+/* TEXT CINEMA ENTRY */
+.section p{
+opacity:0;
+transform:translateY(20px);
+transition:1.2s;
+}
+.section.visible p{
+opacity:1;
+transform:translateY(0);
+}
+
+h1,h2{text-align:center;color:#ffd6e0;}
+p{line-height:1.9;font-size:19px;}
+
+/* IMAGE CINEMA */
+img{
+width:100%;
+border-radius:18px;
+margin-top:20px;
+transition:transform 16s linear;
+}
+.section:hover img{
+transform:scale(1.12);
+}
+
+/* FINAL PROPOSAL */
+.proposal{
+display:none;
+text-align:center;
+font-size:30px;
+color:#ffb3c7;
+margin-top:50px;
+font-family:cursive;
+animation:fadeIn 3s;
+}
+
+@keyframes fadeUp{
+from{opacity:0;transform:translateY(60px);}
+to{opacity:1;transform:translateY(0);}
+}
+@keyframes fadeIn{
+from{opacity:0;}
+to{opacity:1;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="intro" onclick="startStory()">
+Tap once… and watch our love become a forever 🧿
+</div>
+
+<canvas id="stars"></canvas>
+
+<div class="book">
+
+<div class="section">
+<h1>My Pretty Cupcake</h1>
+<h2>9 months of loving you… and I’m still not done.</h2>
+<p style="text-align:center;">13 February — Our 9th Month Anniversary</p>
+</div>
+
+<div class="section">
+<h2>The Day “Me” Became “Us”</h2>
+<p>
+I still remember how nervous I was that day. My hands were literally shaking while sending that message.
+When you didn’t push me away… when you stayed… when you told me to wait…
+that was the moment everything changed for me.
+That was the day “me” slowly became “us.”
+</p>
+<img src="confession.jpg">
+</div>
+
+<div class="section">
+<h2>Our 9 Months</h2>
+<p><b>Month 1:</b> We were pretending not to care too much… but we both knew we were already attached🙄.</p>
+<img src="m1.jpg">
+<p><b>Month 3:</b> Our late night talks became my favorite part of the day.</p>
+<img src="m3.jpg">
+<p><b>Month 5:</b> We had moments where things felt heavy, but we never let go.</p>
+<img src="m5.jpg">
+<p><b>Month 7:</b> Somewhere between the laughs and the arguments, you became my comfort place.</p>
+<img src="m7.jpg">
+<p><b>Month 9:</b> It doesn’t feel like “just months” anymore.</p>
+<img src="m9.jpg">
+</div>
+
+<div class="section">
+<h2>Why I Love You🙄🤔</h2>
+<p>
+1. The way your smile😀🤓 changes my whole mood instantly.<br>
+2. How soft you are, even when you try to act strong🫢.<br>
+3. The way you care deeply, even when you don’t say much.<br>
+4. Your little habits that only I notice(YES IM COCKY,shush).<br>
+5. The calm I feel just knowing you’re mine🌷.
+</p>
+<img src="love.jpg">
+</div>
+
+<div class="section">
+<h2>For You, Devabhadra</h2>
+<p>
+Nine months ago, I was just a guy hoping you’d give me a chance.
+Now I can’t imagine my days without you.
+You’ve become my routine, my comfort, my favorite notification.
+I don’t just like you.
+I choose you.
+And I’ll keep choosing you.
+Always.
+</p>
+<img src="final.jpg">
+
+<div class="proposal" id="proposal">
+So… if forever has a shape…  
+will you walk into it with me? ❤️✨
+</div>
+
+</div>
+
+</div>
+
+<!-- MUSIC -->
+<iframe id="music" width="0" height="0"
+src="https://www.youtube.com/embed/jYEp86vn9EM?enablejsapi=1&loop=1&playlist=jYEp86vn9EM"
+allow="autoplay"></iframe>
+
+<script>
+
+/* STARS */
+const c=document.getElementById("stars");
+const x=c.getContext("2d");
+c.width=window.innerWidth;
+c.height=window.innerHeight;
+let stars=[];
+for(let i=0;i<160;i++){
+stars.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2});
+}
+function draw(){
+x.clearRect(0,0,c.width,c.height);
+x.fillStyle="white";
+stars.forEach(s=>{
+x.beginPath();
+x.arc(s.x,s.y,s.r,0,Math.PI*2);
+x.fill();
+s.y+=0.3;
+if(s.y>c.height)s.y=0;
+});
+requestAnimationFrame(draw);
+}
+draw();
+
+/* ROSES */
+setInterval(()=>{
+let r=document.createElement("div");
+r.className="rose";
+r.innerHTML="🌹";
+r.style.left=Math.random()*100+"%";
+r.style.animationDuration=(7+Math.random()*5)+"s";
+document.body.appendChild(r);
+setTimeout(()=>r.remove(),12000);
+},900);
+
+/* START + MUSIC */
+function startStory(){
+document.querySelector(".intro").style.display="none";
+let m=document.getElementById("music");
+m.src="https://www.youtube.com/embed/jYEp86vn9EM?autoplay=1&loop=1&playlist=jYEp86vn9EM";
+}
+
+/* SCROLL ANIMATION */
+const sections=document.querySelectorAll(".section");
+window.addEventListener("scroll",()=>{
+sections.forEach(sec=>{
+if(sec.getBoundingClientRect().top<window.innerHeight-120){
+sec.classList.add("visible");
+}
+});
+if(window.scrollY+window.innerHeight>=document.body.scrollHeight-20){
+document.getElementById("proposal").style.display="block";
+}
+});
+</script>
+
+</body>
+</html>
